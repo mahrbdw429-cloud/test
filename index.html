@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عبدالرحمن ماهر نبيه </title>
+    <!-- خط تجوال العربي الاحترافي -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- ملف التنسيق -->
+    <link rel="stylesheet" href="intro.css">
+    <!-- مكتبة Chart.js للرسوم البيانية التفاعلية -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">abdo<span>maher</span></a>
+            <ul class="nav-links">
+                <li><a href="#calculator">الحاسبة</a></li>
+                <li><a href="#examples">أمثلة واقعية</a></li>
+                <li><a href="#how-it-works">كيف تُحسب؟</a></li>
+            </ul>
+            <a href="#calculator" class="btn-nav">ابدأ الحساب</a>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي (Hero) -->
+    <header class="hero">
+        <div class="container hero-content">
+            <div class="badge">🔥 الأداة الأكثر انتشارًا لاتخاذ القرارات المالية</div>
+            <h1>هل تستحق حقًا أن <span class="gradient-text">تشتريها الآن</span>؟</h1>
+            <p class="subtitle">
+                اكتشف كم سيكون ثمن السيارة أو الهاتف أو الاشتراك لو استثمرته في الذهب أو المؤشرات العالمية، واعرف كم ساعة من عمرك ستعمل لدفع ثمنه!
+            </p>
+            <div class="hero-actions">
+                <a href="#calculator" class="btn-primary">احسب تكلفة الفرصة الآن</a>
+                <a href="#examples" class="btn-secondary">شاهد أمثلة صادمة</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الحاسبة التفاعلية -->
+    <section id="calculator" class="calculator-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>حاسبة تكلفة الفرصة البديلة</h2>
+                <p>أدخل تفاصيل المشتريات وشاهد الحقيقة بالأرقام والرسوم البيانية</p>
+            </div>
+
+            <div class="calc-grid">
+                <!-- لوحة المدخلات -->
+                <div class="card input-panel">
+                    <div class="form-group">
+                        <label>نوع الشراء</label>
+                        <div class="type-selector">
+                            <button type="button" class="type-btn active" data-type="once">شراء مرة واحدة (سيارة/هاتف)</button>
+                            <button type="button" class="type-btn" data-type="sub">اشتراك شهري</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemName">ماذا تريد أن تشتري؟</label>
+                        <input type="text" id="itemName" placeholder="مثال: آيفون جديد، قهوة يومية، سيارة..." value="هاتف رائد جديد">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="price" id="priceLabel">سعر المنتج</label>
+                            <input type="number" id="price" value="50000" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="currency">العملة</label>
+                            <select id="currency">
+                                <option value="ج.م">جنيه مصري (ج.م)</option>
+                                <option value="ر.س">ريال سعودي (ر.س)</option>
+                                <option value="د.إ">درهم إماراتي (د.إ)</option>
+                                <option value="$">دولار أمريكي ($)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hourlyWage">متوسط أجرك في الساعة (لحساب تكلفة العمر)</label>
+                        <input type="number" id="hourlyWage" value="250" min="1">
+                        <small class="hint">إذا كنت لا تعرفه: اقسم راتبك الشهري على 160 ساعة عمل.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="asset">أين ستستثمر المبلغ بدلاً من الشراء؟</label>
+                        <select id="asset">
+                            <option value="0.10" data-name="مؤشر الأسهم العالمية (S&P 500)">مؤشر الأسهم العالمية S&P 500 (~10% سنويًا)</option>
+                            <option value="0.085" data-name="الذهب">الذهب (~8.5% سنويًا)</option>
+                            <option value="0.18" data-name="صندوق أسهم محلي / عوائد عالية">عائد مرتفع / أسهم محلية (~18% سنويًا)</option>
+                            <option value="0.04" data-name="وديعة بنكية / أذون منخفضة المخاطر">حساب توفير آمن (~4% سنويًا)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="years">المدة الزمنية: <span id="yearsValue" class="highlight-num">10</span> سنوات</label>
+                        <input type="range" id="years" min="1" max="20" value="10">
+                        <div class="range-labels">
+                            <span>سنة</span>
+                            <span>5 سنوات</span>
+                            <span>10 سنوات</span>
+                            <span>20 سنة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- لوحة النتائج -->
+                <div class="card results-panel">
+                    <div class="result-main">
+                        <p class="result-label">لو استثمرت ثمن <strong id="resItemName">هاتف رائد جديد</strong> بدلاً من شرائه، سيصبح بعد <span id="resYears">10</span> سنوات:</p>
+                        <h3 class="future-value" id="futureValue">0 ج.م</h3>
+                        <p class="profit-badge" id="profitText">أرباح صافية: +0 ج.م</p>
+                    </div>
+
+                    <div class="stats-mini-grid">
+                        <div class="mini-stat">
+                            <span class="stat-title">⏳ تكلفة الفرصة بالساعات</span>
+                            <span class="stat-value" id="hoursCost">0 ساعة</span>
+                            <span class="stat-sub" id="daysCost">أي حوالي 0 يوم عمل</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="stat-title">💸 إجمالي ما ستدفعه من جيبك</span>
+                            <span class="stat-value" id="totalPaid">0 ج.م</span>
+                            <span class="stat-sub" id="assetLabel">مقارنةً بـ S&P 500</span>
+                        </div>
+                    </div>
+
+                    <!-- الرسم البياني -->
+                    <div class="chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+
+                    <!-- زر المشاركة الفيرال -->
+                    <div class="share-box">
+                        <button id="copyShareBtn" class="btn-share">📋 انسخ النتيجة لمشاركتها (Viral)</button>
+                        <span id="copyMsg" class="copy-msg">تم نسخ النص! الصقه في تويتر أو واتساب</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم أمثلة سريعة -->
+    <section id="examples" class="examples-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>أمثلة سريعة (اضغط لتجربتها فورًا)</h2>
+                <p>شاهد كيف تتحول المصاريف اليومية الصغيرة إلى ثروات مع مرور الوقت</p>
+            </div>
+
+            <div class="examples-grid">
+                <div class="example-card" data-name="هاتف آيفون جديد" data-price="65000" data-type="once" data-wage="300" data-years="10">
+                    <div class="ex-icon">📱</div>
+                    <h3>تغيير الهاتف سنويًا</h3>
+                    <p>65,000 ج.م (مرة واحدة)</p>
+                    <span class="ex-action">احسبها الآن ←</span>
+                </div>
+
+                <div class="example-card" data-name="قهوة وكافيهات" data-price="2500" data-type="sub" data-wage="200" data-years="10">
+                    <div class="ex-icon">☕</div>
+                    <h3>مصاريف القهوة والاشتراكات</h3>
+                    <p>2,500 ج.م / شهريًا</p>
+                    <span class="ex-action">احسبها الآن ←</span>
+                </div>
+
+                <div class="example-card" data-name="فارق سيارة فارهة" data-price="500000" data-type="once" data-wage="500" data-years="10">
+                    <div class="ex-icon">🚗</div>
+                    <h3>الترقية لسيارة أعلى فئة</h3>
+                    <p>500,000 ج.م (فارق السعر)</p>
+                    <span class="ex-action">احسبها الآن ←</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم كيف تعمل -->
+    <section id="how-it-works" class="info-section">
+        <div class="container">
+            <div class="info-box">
+                <h2>كيف نحسب هذه الأرقام؟</h2>
+                <p>
+                    تعتمد الأداة على معادلة <strong>الفائدة المركبة (Compound Interest)</strong> لتقدير القيمة المستقبلية للأموال، مع حساب <strong>تكلفة الزمن</strong> بقسمة إجمالي ما ستدفعه على أجرك في الساعة. الأرقام استرشادية للتوعية المالية وليست نصيحة استثمارية ملزمة.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 فرصتك - أداة الوعي المالي. صُممت لتساعدك على اتخاذ قرارات أذكى.</p>
+        </div>
+    </footer>
+
+    <!-- ملف الجافا سكريبت -->
+    <script src="1-.js"></script>
+</body>
+</html>
